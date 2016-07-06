@@ -619,3 +619,123 @@
     "total": 26593
 }
 ```
+
+### 11. 全局搜索小组
+
+* URL: `https://frodo.douban.com/api/v2/group/search/group`
+* 附加参数: `q=[string]` | __关键词__
+* 输入关键词即可搜索小组
+* 响应实例:
+
+```
+{
+    "count": 5,
+    "start": 0,
+    "total": 9800,
+    "groups": [
+        {
+            "domain": "P",
+            "sharing_url": "https://www.douban.com/doubanapp/dispatch?uri=/group/39251",
+            "member_count": 552641,
+            "url": "https://www.douban.com/group/lvxing/",
+            "member_role": 1000,
+            "desc_abstract": "我们爱旅行，我们爱摄影，因为我们爱生活……\r\n\r\n注意：户外俱乐部广告、频繁自顶贴内容、借贴游记或者摄影内容加网址推广网站帖一律删除，酌情封禁，不单独...",
+            "join_type": "A",
+            "uri": "douban://douban.com/group/39251",
+            "unread_count": 0,
+            "create_time": "2007-03-13 16:32:27",
+            "avatar": "https://img3.doubanio.com/icon/g39251-1.jpg",
+            "has_related_group_chats": true,
+            "owner": {
+                "kind": "user",
+                "followed": false,
+                "name": "小涛",
+                "url": "https://www.douban.com/people/happyelf/statuses",
+                "gender": "M",
+                "reg_time": "2005-08-29 18:04:23",
+                "uri": "douban://douban.com/user/1017473",
+                "avatar": "https://img3.doubanio.com/icon/u1017473-24.jpg",
+                "id": "1017473",
+                "uid": "happyelf"
+            },
+            "type": "group",
+            "id": "39251",
+            "name": "爱旅行爱摄影"
+        },
+    ...
+    ]
+}
+```
+
+### 12. 全局搜索话题
+
+* URL: `https://frodo.douban.com/api/v2/group/search/topic`
+* 附加参数: `q=[string]` | __关键词__
+* 输入关键词即可搜索到话题
+* 响应实例:
+
+```
+{
+    "count": 5,
+    "start": 0,
+    "topics": [
+        {
+            "update_time": "2015-01-28 14:50:30",
+            "group": {
+                "domain": "P",
+                "sharing_url": "https://www.douban.com/doubanapp/dispatch?uri=/group/222497",
+                "member_count": 175,
+                "url": "https://www.douban.com/group/222497/",
+                "member_role": 1000,
+                "desc_abstract": "差点忘了，大家都是小组长",
+                "join_type": "A",
+                "uri": "douban://douban.com/group/222497",
+                "unread_count": 0,
+                "create_time": "2010-02-28 19:05:24",
+                "avatar": "https://img3.doubanio.com/icon/g222497-2.jpg",
+                "has_related_group_chats": false,
+                "owner": {
+                    "kind": "user",
+                    "followed": false,
+                    "name": "没有切菜的刀",
+                    "url": "https://www.douban.com/people/4247997/statuses",
+                    "gender": "U",
+                    "reg_time": "2009-05-23 02:28:18",
+                    "uri": "douban://douban.com/user/4247997",
+                    "avatar": "https://img3.doubanio.com/icon/u4247997-6.jpg",
+                    "id": "4247997",
+                    "uid": "4247997"
+                },
+                "type": "group",
+                "id": "222497",
+                "name": "虎门摄影"
+            },
+            "sharing_url": "https://www.douban.com/doubanapp/dispatch?uri=/group/topic/32547308",
+            "title": "虎门摄影 虎门淘宝摄影 常平摄影 常平淘宝摄影 塘厦摄影 塘厦淘宝摄影 黄江摄影 黄江淘宝摄影 谢岗摄影 谢岗淘宝摄影 樟木头摄影 樟木头淘宝摄影 大岭山摄影 大岭山淘宝摄影 沙田摄影 沙田淘宝摄影",
+            "url": "https://www.douban.com/group/topic/32547308/",
+            "author": {
+                "kind": "user",
+                "followed": false,
+                "name": "明王子",
+                "url": "https://www.douban.com/people/64411879/statuses",
+                "gender": "U",
+                "reg_time": "2012-09-04 10:34:49",
+                "uri": "douban://douban.com/user/64411879",
+                "avatar": "https://img1.doubanio.com/icon/user_normal.jpg",
+                "id": "64411879",
+                "uid": "64411879"
+            },
+            "like_count": 16,
+            "uri": "douban://douban.com/group/topic/32547308",
+            "cover_url": "",
+            "is_locked": false,
+            "create_time": "2012-09-06 11:07:51",
+            "comments_count": 1,
+            "type": "topic",
+            "id": "32547308"
+        },
+    ...
+    ],
+    "total": 504557
+}
+```
