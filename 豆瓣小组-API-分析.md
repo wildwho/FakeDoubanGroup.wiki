@@ -298,3 +298,144 @@
     "id": "88163163"
 }
 ```
+
+### 5. 查看话题下的评论
+
+* URL: `https://frodo.douban.com/api/v2/group/topic/:topic_id/comments`
+* 输入 `topic_id` 拿到指定话题下的评论
+* 响应实例:
+
+```
+{
+    "popular_comments": [],
+    "start": 0,
+    "total": 14,
+    "count": 20,
+    "comments": [
+        {
+            "author": {
+                "kind": "user",
+                "followed": false,
+                "name": "123456",
+                "url": "https://www.douban.com/people/145926926/statuses",
+                "gender": "U",
+                "reg_time": "2016-05-17 17:47:05",
+                "uri": "douban://douban.com/user/145926926",
+                "avatar": "https://img1.doubanio.com/icon/user_normal.jpg",
+                "id": "145926926",
+                "uid": "145926926"
+            },
+            "text": "up",
+            "vote_count": 0,
+            "create_time": "2016-07-06 10:28:07",
+            "voted": false,
+            "id": "1150417424"
+        },
+    ...
+    ]
+}
+```
+
+### 6. 查看小组详情
+
+* URL: `https://frodo.douban.com/api/v2/group/:group_id`
+* 输入 `group_id` 拿到指定小组的详情
+* 响应实例:
+
+```
+{
+    "domain": "P",
+    "latest_members": [
+        {
+            "kind": "user",
+            "followed": false,
+            "name": "✨ ωǒ ✨",
+            "url": "https://www.douban.com/people/147959518/statuses",
+            "gender": "F",
+            "reg_time": "2016-07-06 10:08:48",
+            "uri": "douban://douban.com/user/147959518",
+            "avatar": "https://img3.doubanio.com/icon/u147959518-1.jpg",
+            "id": "147959518",
+            "uid": "147959518"
+        },
+    ...
+    ],
+    "member_role": 1000,
+    "create_time": "2008-11-03 14:27:49",
+    "owner": {
+        "kind": "user",
+        "followed": false,
+        "name": "River",
+        "url": "https://www.douban.com/people/River.Holiu/statuses",
+        "gender": "U",
+        "reg_time": "2008-09-01 12:40:00",
+        "uri": "douban://douban.com/user/2870956",
+        "avatar": "https://img3.doubanio.com/icon/u2870956-2.jpg",
+        "id": "2870956",
+        "uid": "River.Holiu"
+    },
+    "id": "146409",
+    "background_image": "",
+    "member_count": 255335,
+    "desc_for_app": "",
+    "name": "上海租房",
+    "censor_message": "",
+    "request_count": 0,
+    "type": "group",
+    "large_avatar": "https://img1.doubanio.com/view/group/medium/public/675f6a0efd8562b.jpg",
+    "has_related_group_chats": true,
+    "desc": "一个背包，我们充满激情踏上了来上海的路。 \r\n\r\n☞每一个在外漂泊的人都会渴望有一个家，现在的家虽然是租来的，这也是一种生活，是人生的一个经历，当自己在有家的日子里回想起来，这段别样的回忆或许也会留下点点甜蜜吧。\r\n☞合租房是共认的一种节省租金的一种租房方式，或者几个志趣相投的人同居在一起，或者同学或同事同租在一起。时代变迁，现在更有不同性别的男女同租一套房子，不光光省了租金，更留下了一段段值得回味的故事。 \r\n\r\n【备注】\r\n1、凡已经租出去的房子，标题前请注明  [已出租] ，可提高大家的找房效率！\r\n2、虽不反对公寓出租，但凡是如果 【发帖过多（超过四贴）或刷帖者】 一律永久封禁处理！\r\n\r\n【广而告之】\r\n点到健康，提供：上门按摩、推拿、足疗保健、小儿推拿、康复、SPA、催乳、艾灸、刮痧等。\r\nhttp://diandao.org/booking\r\n微信也可以下单，点到（微信号：diandaofuwu）",
+    "sharing_url": "https://www.douban.com/doubanapp/dispatch?uri=/group/146409",
+    "url": "https://www.douban.com/group/shanghaizufang/",
+    "uri": "douban://douban.com/group/146409",
+    "join_type": "A",
+    "unread_count": 0,
+    "avatar": "https://img1.doubanio.com/icon/g146409-8.jpg",
+    "background_mask_color": "#309ece"
+}
+```
+
+### 7. 查看小组下的所有话题
+
+* URL: `https://frodo.douban.com/api/v2/group/:group_id/topics`
+* 附加参数: `count=[integer]` | 指定返回条数
+* 输入 `group_id` 拿到指定小组下的所有话题
+* 响应实例:
+
+```
+{
+    "count": 100,
+    "start": 0,
+    "topics": [
+        {
+            "update_time": "2016-07-06 10:48:22",
+            "group": null,
+            "sharing_url": "https://www.douban.com/doubanapp/dispatch?uri=/group/topic/88060613",
+            "title": "1整租人民广场核心地段，知名小区长新大楼，现代温馨式装修，电梯房2室1厅，首次出租",
+            "url": "https://www.douban.com/group/topic/88060613/",
+            "author": {
+                "kind": "user",
+                "followed": false,
+                "name": "A---郑加松",
+                "url": "https://www.douban.com/people/146814559/statuses",
+                "gender": "M",
+                "reg_time": "2016-06-08 20:49:01",
+                "uri": "douban://douban.com/user/146814559",
+                "avatar": "https://img3.doubanio.com/icon/u146814559-4.jpg",
+                "id": "146814559",
+                "uid": "146814559"
+            },
+            "like_count": 9,
+            "uri": "douban://douban.com/group/topic/88060613",
+            "cover_url": "https://qnmob.doubanio.com/view/group_topic/large/public/p50541257.jpg?imageView2/2/q/90/w/120/h/90/format/webp",
+            "is_locked": false,
+            "create_time": "2016-07-02 15:41:08",
+            "comments_count": 3012,
+            "type": "topic",
+            "id": "88060613"
+        },
+    ...
+    ],
+    "total": 238672
+}
+```
