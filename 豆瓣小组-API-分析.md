@@ -14,6 +14,8 @@
 
 # API 通用参数（可选）
 
+* 以下参数均通用
+
 | | 类型 | 说明 |
 | ------------ | ------------- | ------------ |
 | alt | 字符串  | 返回的数据格式，默认传 `json` |
@@ -24,6 +26,13 @@
 | longitude | 浮点型 | 用户坐标经度 |
 | udid | 字符串 | 设备udid |
 | version | 字符串 | APP 版本号 |
+
+* 以下参数仅供列表类型 API 使用
+
+| | 类型 | 说明 |
+| ------------ | ------------- | ------------ |
+| count | 整型  | 返回数据列表的数量 |
+| start | 整型  | 指定数据列表的偏移 |
 
 # API 分析
 
@@ -398,7 +407,6 @@
 ### 7. 查看小组下的所有话题
 
 * URL: `https://frodo.douban.com/api/v2/group/:group_id/topics`
-* 附加参数: `count=[integer]` | 指定返回条数
 * 输入 `group_id` 拿到指定小组下的所有话题
 * 响应实例:
 
@@ -437,5 +445,177 @@
     ...
     ],
     "total": 238672
+}
+```
+
+### 8. 查看小组的成员
+
+* URL: `https://frodo.douban.com/api/v2/group/:group_id/members`
+* 输入小组的 `group_id` 拿到该小组下的所有成员
+* 响应实例:
+
+```
+{
+    "count": 20,
+    "admin_ids": [
+        "2870956"
+    ],
+    "start": 0,
+    "members": [
+        {
+            "kind": "user",
+            "followed": false,
+            "name": "River",
+            "url": "https://www.douban.com/people/River.Holiu/statuses",
+            "gender": "U",
+            "reg_time": "2008-09-01 12:40:00",
+            "uri": "douban://douban.com/user/2870956",
+            "avatar": "https://img3.doubanio.com/icon/u2870956-2.jpg",
+            "id": "2870956",
+            "uid": "River.Holiu"
+        },
+    ...
+    ],
+    "total": 255348,
+    "owner_id": "2870956"
+}
+```
+
+### 9. 查看同类推荐的小组
+
+* URL: `https://frodo.douban.com/api/v2/group/:group_id/related_groups`
+* 输入小组的 `group_id` 拿到同种类型的小组列表
+* 响应实例:
+
+```
+{
+    "count": 8,
+    "start": 0,
+    "total": 8,
+    "groups": [
+        {
+            "domain": "P",
+            "latest_members": [
+                {
+                    "kind": "user",
+                    "followed": false,
+                    "name": "hahashike",
+                    "url": "https://www.douban.com/people/147961571/statuses",
+                    "gender": "M",
+                    "reg_time": "2016-07-06 11:05:49",
+                    "uri": "douban://douban.com/user/147961571",
+                    "avatar": "https://img1.doubanio.com/icon/user_normal.jpg",
+                    "id": "147961571",
+                    "uid": "147961571"
+                },
+            ...
+            ],
+            "member_role": 1000,
+            "create_time": "2007-12-25 19:52:38",
+            "owner": {
+                "kind": "user",
+                "followed": false,
+                "name": "强悍的兔子",
+                "url": "https://www.douban.com/people/playwork/statuses",
+                "gender": "M",
+                "reg_time": "2007-04-27 16:03:02",
+                "uri": "douban://douban.com/user/1529145",
+                "avatar": "https://img1.doubanio.com/icon/u1529145-7.jpg",
+                "id": "1529145",
+                "uid": "playwork"
+            },
+            "id": "76231",
+            "background_image": "https://img1.doubanio.com/view/group/large/public/af5aecc90c0bf77.jpg",
+            "member_count": 88735,
+            "desc_for_app": "",
+            "name": "上海租房---房子是租来的，生活不是",
+            "censor_message": "",
+            "type": "group",
+            "large_avatar": "https://img1.doubanio.com/view/group/medium/public/397a153585ec19c.jpg",
+            "has_related_group_chats": false,
+            "desc": "小组口号： 我们都在这个城市流浪，寻找的不是那张床，是梦想。\r\n\r\n为什么在这个小组找房子：\r\n\r\n>本小组有小组长心细打理，力图使小组信息分享流畅简洁，帮您所急；\r\n>定期清理搬家，二手货物，群租房等小广告\r\n>优质信息置顶推荐，您也可以豆油我要求置顶您的紧急信息，记得附上链接\r\n>本小组已经帮助上千豆友找到了理想的合租伙伴，我们会继续下去\r\n>支持小组，请点击置顶广告，如果我帮你置顶了，请点击广告回馈\r\n",
+            "sharing_url": "https://www.douban.com/doubanapp/dispatch?uri=/group/76231",
+            "url": "https://www.douban.com/group/homeatshanghai/",
+            "uri": "douban://douban.com/group/76231",
+            "join_type": "A",
+            "unread_count": 0,
+            "avatar": "https://img3.doubanio.com/icon/g76231-3.jpg",
+            "background_mask_color": "#9933bc86"
+        },
+    ...
+    ]
+}
+```
+
+### 10. 搜索小组下的话题
+
+* URL: `https://frodo.douban.com/api/v2/group/:group_id/search/topic`
+* 附加参数: `q=[string]` | __关键词__
+* 输入小组的 `group_id` 和关键词拿到搜索的列表
+* 响应实例:
+
+```
+{
+    "count": 20,
+    "start": 0,
+    "topics": [
+        {
+            "update_time": "2013-10-24 11:31:21",
+            "group": {
+                "domain": "P",
+                "sharing_url": "https://www.douban.com/doubanapp/dispatch?uri=/group/146409",
+                "member_count": 255355,
+                "url": "https://www.douban.com/group/shanghaizufang/",
+                "member_role": 1000,
+                "desc_abstract": "一个背包，我们充满激情踏上了来上海的路。 \r\n\r\n☞每一个在外漂泊的人都会渴望有一个家，现在的家虽然是租来的，这也是一种生活，是人生的一个经历，当自己...",
+                "join_type": "A",
+                "uri": "douban://douban.com/group/146409",
+                "unread_count": 0,
+                "create_time": "2008-11-03 14:27:49",
+                "avatar": "https://img1.doubanio.com/icon/g146409-8.jpg",
+                "has_related_group_chats": true,
+                "owner": {
+                    "kind": "user",
+                    "followed": false,
+                    "name": "River",
+                    "url": "https://www.douban.com/people/River.Holiu/statuses",
+                    "gender": "U",
+                    "reg_time": "2008-09-01 12:40:00",
+                    "uri": "douban://douban.com/user/2870956",
+                    "avatar": "https://img3.doubanio.com/icon/u2870956-2.jpg",
+                    "id": "2870956",
+                    "uid": "River.Holiu"
+                },
+                "type": "group",
+                "id": "146409",
+                "name": "上海租房"
+            },
+            "sharing_url": "https://www.douban.com/doubanapp/dispatch?uri=/group/topic/45152305",
+            "title": "我愿意承担你一半的房租，只要我回上海的时候你收留我",
+            "url": "https://www.douban.com/group/topic/45152305/",
+            "author": {
+                "kind": "user",
+                "followed": false,
+                "name": "IT大神",
+                "url": "https://www.douban.com/people/3679705/statuses",
+                "gender": "F",
+                "reg_time": "2009-02-21 13:36:32",
+                "uri": "douban://douban.com/user/3679705",
+                "avatar": "https://img3.doubanio.com/icon/u3679705-10.jpg",
+                "id": "3679705",
+                "uid": "3679705"
+            },
+            "like_count": 1,
+            "uri": "douban://douban.com/group/topic/45152305",
+            "cover_url": "",
+            "is_locked": false,
+            "create_time": "2013-10-23 16:06:27",
+            "comments_count": 31,
+            "type": "topic",
+            "id": "45152305"
+        },
+    ...
+    ],
+    "total": 26593
 }
 ```
