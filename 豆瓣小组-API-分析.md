@@ -739,3 +739,32 @@
     "total": 504557
 }
 ```
+
+### 13. 发表新评论（需授权）
+
+* URL: `https://frodo.douban.com/api/v2/group/topic/:topic_id/add_comment`
+* 附加参数: `content=[string]` | __评论的内容__
+* 输入话题的 `topic_id` 和评论内容即可
+* 响应实例:
+
+```
+{
+    "author": {
+        "kind": "user",
+        "followed": false,
+        "name": "消逝的年华",
+        "url": "https://www.douban.com/people/75847671/statuses",
+        "gender": "U",
+        "reg_time": "2013-07-27 12:52:30",
+        "uri": "douban://douban.com/user/75847671",
+        "avatar": "https://img3.doubanio.com/icon/u75847671-3.jpg",
+        "id": "75847671",
+        "uid": "75847671"
+    },
+    "text": "我顶",
+    "vote_count": 0,
+    "create_time": "2016-07-14 13:40:12",
+    "voted": false,
+    "id": "1156599879"
+}
+```
